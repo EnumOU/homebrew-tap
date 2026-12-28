@@ -1,0 +1,53 @@
+name: Update Homebrew casks
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-casks
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'EnumOU/homebrew-tap' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Test release verification
+        run: /usr/bin/python3 -B -m unittest discover -s .github/scripts
+      - name: Verify published releases and update changed casks
+        shell: bash
+        run: |
+          set -euo pipefail
+          options=()
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            options+=(--verify-current)
+          fi
+          failed=0
+          for app in bassdrive-radio toccata; do
+            if ! /usr/bin/python3 -B .github/scripts/update.py "$app" "${options[@]}"; then
+              echo "::error::Failed to verify $app"
+              failed=1
+              continue
+            fi
+            file="Casks/$app.rb"
+            ruby -c "$file"
+            git diff --check -- "$file"
+            git add -- "$file"
+          done
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update casks from published Mac releases'
+            git push origin HEAD:main
+          else
+            git push --dry-run origin HEAD:main
+          fi
+          exit "$failed"

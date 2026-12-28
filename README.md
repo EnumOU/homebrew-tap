@@ -20,3 +20,9 @@ brew update
 ```
 
 If Homebrew already skipped the migration, quit Bassdrive and run `brew reinstall --cask enumou/tap/bassdrive-radio` after the steps above. You can keep the old tap for its other packages.
+
+## Release updates
+
+[Update Homebrew casks](https://github.com/EnumOU/homebrew-tap/actions/workflows/update-casks.yml) checks the public Sparkle feeds every 15 minutes. A new build must have a valid feed signature, the expected download URL, a matching SHA-256 checksum and a valid DMG signature. The workflow updates the version and checksum together. It retries on the next scheduled run if a download is still propagating.
+
+Run the workflow manually to check both current downloads as well. If a signing key, minimum macOS version or download path changes, review the cask and verification settings before the release.
