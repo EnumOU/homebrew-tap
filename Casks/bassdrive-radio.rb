@@ -1,6 +1,6 @@
 cask "bassdrive-radio" do
-  version "0.8.9,23"
-  sha256 "5156b28cb13c5526b0cf2490713eddc0b1317a371844889d8712e1d867868a3b"
+  version "0.8.10,24"
+  sha256 "19a0f100461a1ae688752d7486496d8002574766cd027ae945dcb593deff05d1"
 
   url "https://github.com/EnumOU/bassdrive-app/releases/download/v#{version.csv.first}/Bassdrive-Radio-macOS.dmg"
   name "Bassdrive Radio"
