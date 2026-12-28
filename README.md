@@ -1,6 +1,14 @@
 # Enum Homebrew tap
 
-Install [Bassdrive Radio](https://github.com/EnumOU/bassdrive-app) on macOS 12 or later.
+[Bassdrive Radio](https://github.com/EnumOU/bassdrive-app) requires macOS 12 or later. Add the tap first.
+
+```sh
+brew tap enumou/tap
+```
+
+If Homebrew requires trust, review the [cask](Casks/bassdrive-radio.rb) and run `brew trust --cask enumou/tap/bassdrive-radio`.
+
+For a new installation, run
 
 ```sh
 brew install --cask enumou/tap/bassdrive-radio
